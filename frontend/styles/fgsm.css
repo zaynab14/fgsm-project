@@ -1,0 +1,323 @@
+/* Animated Background */
+
+html,body{
+height:100%;
+margin:0;
+font-family: Arial, Helvetica, sans-serif;
+color:white;
+}
+
+
+/* Sliding Background Animation */
+
+.bg {
+animation:slide 3s ease-in-out infinite alternate;
+background-image: linear-gradient(-60deg, #4f46e5 50%, #06b6d4 50%);
+bottom:0;
+left:-50%;
+opacity:.5;
+position:fixed;
+right:-50%;
+top:0;
+z-index:-1;
+}
+
+.bg2 {
+animation-direction:alternate-reverse;
+animation-duration:4s;
+}
+
+.bg3 {
+animation-duration:5s;
+}
+
+
+/* HEADER NAVBAR (TOP STYLE) */
+
+.navbar{
+
+position:fixed;
+
+top:10px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:85%;
+
+height:60px;
+
+background:rgba(28, 28, 29, 0.527);
+
+border-radius:20px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+box-shadow:0px 5px 20px rgba(0,0,0,0.3);
+
+z-index:10;
+
+}
+
+
+.navTitle{
+
+font-size:28px;
+
+font-weight:900;
+
+color:#e5e9ec;
+
+font-family: Helvetica;
+
+}
+
+
+
+/* MAIN CONTAINER */
+
+.container{
+
+text-align:center;
+
+padding-top:100px;
+
+}
+
+
+
+/* UPLOAD TITLE CONTAINER */
+
+.uploadBox{
+
+background:#559bd4cc;
+
+color:white;
+
+display:inline-block;
+
+padding:10px 30px;
+
+border-radius:10px;
+
+font-weight:bold;
+
+font-size:22px;
+
+margin-bottom:20px;
+
+box-shadow:0px 5px 20px rgba(0,0,0,0.2);
+
+}
+
+
+
+/* INPUT CARD */
+
+.card{
+
+background:rgba(255, 255, 255, 0.521);
+
+color:black;
+
+font-weight: bold;
+
+padding:50px;
+
+border-radius:12px;
+
+width:500px;
+
+margin:auto;
+
+box-shadow:0px 10px 30px rgba(0,0,0,0.3);
+
+}
+
+
+
+/* CUSTOM FILE BUTTON */
+
+.fileInput{
+
+font-weight:bold;
+
+margin-top:10px;
+
+}
+
+
+.fileButton{
+
+background:rgba(85, 56, 189, 0.774);
+
+color:white;
+
+padding:15px 40px;
+
+border-radius:12px;
+
+border:3px solid 45deg,#6366f1,#8b5cf6;
+
+font-weight:bold;
+
+font-size:18px;
+
+cursor:pointer;
+
+display:inline-block;
+
+margin-top:10px;
+
+}
+
+
+.fileButton:hover{
+
+transform:scale(1.05);
+
+transition:0.2s;
+
+}
+
+
+
+/* FGSM BUTTON */
+
+.button{
+
+background:linear-gradient(45deg,#6366f1,#8b5cf6);
+
+color:white;
+
+font-weight:bold;
+
+padding:20px 40px;
+
+border-radius:10px;
+
+border:none;
+
+cursor:pointer;
+
+font-size:22px;
+
+}
+
+
+.button:hover{
+
+transform:scale(1.05);
+
+transition:0.2s;
+
+}
+
+
+
+/* RESULTS CARD */
+
+.resultsCard{
+
+background:linear-gradient(45deg,#6365f1b9,#8a5cf6be);
+
+color:black;
+
+font-weight: bold;
+
+margin-top:40px;
+
+padding:30px;
+
+border-radius:12px;
+
+width:750px;
+
+margin-left:auto;
+
+margin-right:auto;
+
+box-shadow:0px 10px 30px rgba(0,0,0,0.3);
+
+}
+
+
+
+/* PREDICTIONS */
+
+.predictions{
+
+display:flex;
+
+justify-content:space-around;
+
+margin-bottom:20px;
+
+}
+
+
+.predBox{
+
+background:#f1f5f9;
+
+padding:20px;
+
+border-radius:10px;
+
+text-align:center;
+
+width:220px;
+
+}
+
+
+
+/* IMAGES */
+
+.images{
+
+display:flex;
+
+justify-content:space-around;
+
+margin-top:20px;
+
+}
+
+
+.image{
+
+width:200px;
+
+border-radius:10px;
+
+border:2px solid #ddd;
+
+}
+
+
+
+/* SLIDER */
+
+.slider{
+
+width:300px;
+
+}
+
+@keyframes slide {
+
+0% {
+transform:translateX(-25%);
+}
+
+100% {
+transform:translateX(25%);
+}
+
+}
