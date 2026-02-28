@@ -1,0 +1,17 @@
+# Node
+node_modules/
+.next/
+
+# Python
+venv/
+fgsm-env/
+__pycache__/
+*.pyc
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Build files
+dist/
+build/

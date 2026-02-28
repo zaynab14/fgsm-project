@@ -3,7 +3,6 @@
 import { useState } from "react";
 import "../styles/fgsm.css";
 
-
 interface AttackResult {
   clean_prediction: number;
   adversarial_prediction: number;
@@ -11,69 +10,53 @@ interface AttackResult {
   attack_success: boolean;
 }
 
-
 export default function Home() {
 
   const [file, setFile] = useState<File | null>(null);
-
   const [epsilon, setEpsilon] = useState<number>(0.3);
-
   const [result, setResult] = useState<AttackResult | null>(null);
-
   const [originalImage, setOriginalImage] = useState<string | null>(null);
-
   const [fileName,setFileName] = useState("No file chosen");
 
-  // Handle image selection
-const handleFileChange = (event: any) => {
 
-const selectedFile = event.target.files[0];
+  const handleFileChange = (event:any) => {
 
-if(!selectedFile){
+    const selectedFile = event.target.files[0];
 
-setFileName("No file chosen");
+    if(!selectedFile){
 
-return;
+      setFileName("No file chosen");
+      return;
 
-}
+    }
 
-setFile(selectedFile);
+    setFile(selectedFile);
+    setOriginalImage(URL.createObjectURL(selectedFile));
+    setFileName(selectedFile.name);
 
-setOriginalImage(URL.createObjectURL(selectedFile));
-
-setFileName(selectedFile.name);
-
-};
+  };
 
 
-
-  // Call FastAPI Backend
   const runAttack = async () => {
 
     if (!file) {
 
       alert("Please upload an image");
-
       return;
 
     }
 
     const formData = new FormData();
-
     formData.append("file", file);
 
 
     const response = await fetch(
-
-      `http://http://13.60.229.46:8000/attack?epsilon=${epsilon}`,
-
+      `http://13.60.229.46:8000/attack?epsilon=${epsilon}`,
       {
         method: "POST",
         body: formData
       }
-
     );
-
 
     const data = await response.json();
 
@@ -82,29 +65,19 @@ setFileName(selectedFile.name);
   };
 
 
-
   return (
 
   <>
-
-  {/* Animated Background */}
 
   <div className="bg"></div>
   <div className="bg bg2"></div>
   <div className="bg bg3"></div>
 
 
-
-  {/* HEADER NAVBAR */}
-
   <div className="navbar">
-
     <div className="navTitle">
-
-      FGSM ADVERSARIAL ATTACK 
-
+      FGSM ADVERSARIAL ATTACK
     </div>
-
   </div>
 
 
@@ -113,29 +86,19 @@ setFileName(selectedFile.name);
 
 
   <p className="subtitle">
-
   Test neural network robustness using FGSM adversarial attack
-
   </p>
 
 
 
-  {/* Upload Card */}
-
   <div className="card">
 
-
   <div className="uploadBox">
-
   Upload Image
-
   </div>
-
 
   <br/>
 
-
-  {/* Custom File Button */}
 
   <label className="fileButton">
 
@@ -149,9 +112,12 @@ setFileName(selectedFile.name);
   />
 
   </label>
+
+
   <p style={{marginTop:"10px",fontWeight:"bold",color:"#333"}}>
   {fileName}
   </p>
+
 
   <br/><br/>
 
@@ -185,8 +151,6 @@ setFileName(selectedFile.name);
 
 
 
-  {/* Results Section */}
-
   {result && (
 
   <div className="resultsCard">
@@ -197,29 +161,14 @@ setFileName(selectedFile.name);
   <div className="predictions">
 
   <div className="predBox">
-
   Clean Prediction
-
-  <h2>
-
-  {result.clean_prediction}
-
-  </h2>
-
+  <h2>{result.clean_prediction}</h2>
   </div>
 
 
-
   <div className="predBox">
-
   Adversarial Prediction
-
-  <h2>
-
-  {result.adversarial_prediction}
-
-  </h2>
-
+  <h2>{result.adversarial_prediction}</h2>
   </div>
 
   </div>
@@ -232,7 +181,7 @@ setFileName(selectedFile.name);
 
   <span style={{
 
-  color: result.attack_success ? "green":"red",
+  color: result.attack_success ? "green" : "red",
 
   marginLeft:"10px"
 
